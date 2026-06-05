@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside th:fragment="sidebar(paginaAtiva)" class="sidebar">
+    <div class="logo-area">
+        <h2>GTRIX Flow</h2>
+        <span>Otimizando o Fluxo Hospitalar</span>
+    </div>
+    <nav class="menu-nav">
+        <a th:href="@{/dashboard}"
+           th:classappend="${paginaAtiva == 'dashboard'} ? 'active' : ''">
+            <span class="icon">📊</span> Dashboard
+        </a>
+        <a th:href="@{/chamados}"
+           th:classappend="${paginaAtiva == 'chamados'} ? 'active' : ''">
+            <span class="icon">📋</span> Ver Chamados
+        </a>
+
+        <span th:if="${session.usuarioLogado != null and session.usuarioLogado.tipoAcesso == 'ADMIN'}" th:remove="tag">
+            <a th:href="@{/usuarios}"
+               th:classappend="${paginaAtiva == 'usuarios'} ? 'active' : ''">
+                <span class="icon">👥</span> Gerenciar Usuários
+            </a>
+        </span>
+
+        <a th:href="@{/logout}" class="btn-sair">
+            <span class="icon">🚪</span> Sair
+        </a>
+    </nav>
+</aside>
+
+<header th:fragment="topbar(tituloRota)" class="topbar">
+    <span class="route-name" th:text="${tituloRota}">GTRIX Flow</span>
+    <div class="user-profile" th:if="${session.usuarioLogado != null}">
+        <span class="avatar"
+              th:text="${#strings.substring(session.usuarioLogado.nome, 0, 1)}">U</span>
+        <div class="user-info-text">
+            <span class="username" th:text="${session.usuarioLogado.nome}">Usuário</span>
+            <small class="user-role" th:text="${session.usuarioLogado.tipoAcesso}">TIPO</small>
+        </div>
+    </div>
+</header>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GTRIX FLOW - Cadastrar Usuário</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('usuarios')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Cadastrar Usuário')}"></header>
+
+        <section class="form-container">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h1>Cadastrar Usuário</h1>
+                    <p>Insira as credenciais e dados cadastrais do novo operador do sistema.</p>
+                </div>
+
+                <form th:action="@{/usuarios/salvar}" th:object="${usuario}" method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" th:field="*{nome}"
+                                   placeholder="Digite o nome completo" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="cpf">CPF</label>
+                            <input type="text" id="cpf" th:field="*{cpf}"
+                                   placeholder="000.000.000-00" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="setor">Setor</label>
+                        <select id="setor" th:field="*{setor}" required>
+                            <option value="">Selecione o setor</option>
+                            <option value="Enfermagem">Enfermagem</option>
+                            <option value="Farmácia">Farmácia</option>
+                            <option value="Compras">Compras</option>
+                            <option value="Manutenção">Manutenção</option>
+                            <option value="TI">TI</option>
+                            <option value="Recepção">Recepção</option>
+                            <option value="Administração">Administração</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="login">Login de Usuário</label>
+                            <input type="text" id="login" th:field="*{login}"
+                                   placeholder="Ex: henrique.brito" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="senha">Senha de Acesso</label>
+                            <input type="password" id="senha" th:field="*{senha}"
+                                   placeholder="Digite uma senha segura" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tipoAcesso">Tipo de Acesso / Cargo</label>
+                        <select id="tipoAcesso" th:field="*{tipoAcesso}">
+                            <option value="ADMIN">Administrador</option>
+                            <option value="USUARIO">Usuário</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/usuarios}" class="btn-cancelar">Voltar</a>
+                        <button type="submit" class="btn-salvar">Salvar Usuário</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

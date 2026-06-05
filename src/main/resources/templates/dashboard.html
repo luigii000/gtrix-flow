@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GTRIX FLOW - Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+    <link rel="stylesheet" th:href="@{/css/dashstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('dashboard')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Dashboard')}"></header>
+
+        <section class="dashboard-container">
+            <div class="dashboard-header">
+                <h1>Painel de Indicadores</h1>
+                <div class="action-buttons">
+                    <a th:href="@{/chamados/novo}" class="btn-primary">➕ Novo Chamado</a>
+
+                    <a th:if="${usuarioLogado.tipoAcesso == 'ADMIN'}"
+                       th:href="@{/usuarios/novo}" class="btn-secondary">➕ Novo Usuário / ADM</a>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+
+                <div class="card card-total">
+                    <div class="card-icon">📊</div>
+                    <div class="card-info">
+                        <h3>Total Chamados</h3>
+                        <p th:text="${totalChamados}">0</p>
+                    </div>
+                </div>
+
+                <div class="card card-abertos">
+                    <div class="card-icon">🚨</div>
+                    <div class="card-info">
+                        <h3>Abertos</h3>
+                        <p th:text="${totalAbertos}">0</p>
+                    </div>
+                </div>
+
+                <div class="card card-andamento">
+                    <div class="card-icon">⏳</div>
+                    <div class="card-info">
+                        <h3>Em Andamento</h3>
+                        <p th:text="${totalEmAndamento}">0</p>
+                    </div>
+                </div>
+
+                <div class="card card-concluidos">
+                    <div class="card-icon">✅</div>
+                    <div class="card-info">
+                        <h3>Concluídos</h3>
+                        <p th:text="${totalConcluidos}">0</p>
+                    </div>
+                </div>
+
+                <div class="card card-usuarios" th:if="${usuarioLogado.tipoAcesso == 'ADMIN'}">
+                    <div class="card-icon">👥</div>
+                    <div class="card-info">
+                        <h4>TOTAL USUÁRIOS DO SETOR</h4>
+                        <h2 th:text="${totalUsuariosSetor}">0</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="quick-actions">
+                <h3>Acesso Rápido</h3>
+                <a th:href="@{/chamados}" class="lnk-atalho">📋 Ir para a Lista Geral de Chamados →</a>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GTRIX FLOW - Usuários</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('usuarios')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Lista de Usuários')}"></header>
+
+        <section class="table-container">
+            <div class="table-header">
+                <h1>Lista de Usuários</h1>
+                <a th:href="@{/usuarios/novo}" class="btn-novo">➕ Novo Usuário / ADM</a>
+            </div>
+
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>CPF</th>
+                        <th>Setor</th>
+                        <th>Login</th>
+                        <th>Tipo</th>
+                        
+                        <th class="txt-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="usuario : ${usuarios}">
+                        <td class="user-id" th:text="${usuario.id}"></td>
+                        <td class="user-nome" th:text="${usuario.nome}"></td>
+                        <td class="user-cpf" th:text="${usuario.cpf}"></td>
+                        <td class="user-setor" th:text="${usuario.setor}"></td>
+                        <td class="user-login" th:text="${usuario.login}"></td>
+                        <td class="user-tipo" th:text="${usuario.tipoAcesso}"></td>
+                        <td class="txt-center">
+                            <a href="#" class="action-link edit-link btn-editar-modal">Editar</a>
+                            <span class="divider">|</span>
+                            <a th:href="@{/usuarios/deletar/{id}(id=${usuario.id})}"
+                               class="action-link delete-link"
+                               onclick="return confirm('Deseja realmente excluir este usuário?')">
+                               Deletar
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+<dialog id="modalEditar">
+    <div class="modal-box">
+        <h1>Editar Usuário</h1>
+
+        <form th:action="@{/usuarios/salvar}" method="post">
+            <input type="hidden" id="form-id" name="id">
+
+            <label>Nome:</label>
+            <input type="text" id="form-nome" name="nome">
+
+            <br><br>
+
+            <label>CPF:</label>
+            <input type="text" id="form-cpf" name="cpf">
+
+            <br><br>
+            
+            <label>Setor:</label>
+            <select id="form-setor" name="setor">
+                <option value="Farmácia">Farmácia</option>
+                <option value="Compras">Compras</option>
+                <option value="Manutenção">Manutenção</option>
+                <option value="TI">TI</option>
+                <option value="Enfermagem">Enfermagem</option>
+                <option value="Recepção">Recepção</option>
+                <option value="Administrativo">Administrativo</option>
+            </select>
+
+            <br><br>
+
+            <label>Login:</label>
+            <input type="text" id="form-login" name="login">
+
+            <br><br>
+
+            <label>Senha:</label>
+            <input type="password" id="form-senha" name="senha"
+                   placeholder="Digite a nova senha se desejar">
+
+            <br><br>
+
+            <label>Tipo Acesso:</label>
+            <select id="form-tipo" name="tipoAcesso">
+                <option value="ADMIN">Administrador</option>
+                <option value="USUARIO">Usuário</option>
+            </select>
+
+            <br><br>
+
+            <div class="modal-botoes">
+                <button type="submit" class="btn-salvar-modal">Salvar</button>
+                <button type="button" id="btnFecharModal" class="btn-fechar-modal">Voltar</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<script>
+    const modal = document.getElementById('modalEditar');
+    const botoesEditar = document.querySelectorAll('.btn-editar-modal');
+    const botaoFechar = document.getElementById('btnFecharModal');
+
+    botoesEditar.forEach(botao => {
+        botao.addEventListener('click', (e) => {
+            e.preventDefault();
+
+            const linha = e.target.closest('tr');
+
+            const id = linha.querySelector('.user-id').innerText;
+            const nome = linha.querySelector('.user-nome').innerText;
+            const cpf = linha.querySelector('.user-cpf').innerText;
+            const setor = linha.querySelector('.user-setor').innerText;
+            const login = linha.querySelector('.user-login').innerText;
+            const tipo = linha.querySelector('.user-tipo').innerText;
+
+            document.getElementById('form-id').value = id;
+            document.getElementById('form-nome').value = nome;
+            document.getElementById('form-cpf').value = cpf;
+            document.getElementById('form-setor').value = setor;
+            document.getElementById('form-login').value = login;
+            document.getElementById('form-tipo').value = tipo;
+            document.getElementById('form-senha').value = "";
+
+            modal.showModal();
+        });
+    });
+
+    botaoFechar.addEventListener('click', () => {
+        modal.close();
+    });
+
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.close();
+        }
+    });
+</script>
+
+</body>
+</html>

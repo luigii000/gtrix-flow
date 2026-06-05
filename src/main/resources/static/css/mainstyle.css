@@ -1,0 +1,534 @@
+/* --- CONFIGURAÇÕES GERAIS --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9; /* Fundo cinza claro igual ao seu dashboard original */
+    color: #333;
+}
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- BARRA LATERAL (SIDEBAR) --- */
+.sidebar {
+    width: 260px;
+    background-color: #000851; /* O Azul mais profundo da paleta */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo-area {
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.2); /* Tom sutilmente mais escuro para o bloco da logo */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo-area h2 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #1cb5e0; /* Ciano destacado na Logo */
+}
+
+.logo-area span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+    display: block;
+    margin-top: 2px;
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    padding-top: 15px;
+}
+
+.menu-nav a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    transition: all 0.2s ease;
+    border-left: 4px solid transparent;
+}
+
+/* Quando o mouse passa por cima ou a página está ativa */
+.menu-nav a:hover, .menu-nav a.active {
+    background-color: rgba(28, 181, 224, 0.1); /* Reflexo sutil em ciano */
+    color: #1cb5e0; /* Texto brilha em ciano */
+    border-left: 4px solid #1cb5e0; /* Indicador lateral em ciano */
+    font-weight: 600;
+}
+
+.menu-nav .icon {
+    margin-right: 12px;
+    font-size: 16px;
+}
+
+.btn-sair {
+    margin-top: auto; /* Joga o botão de sair para o rodapé */
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-sair:hover {
+    background-color: rgba(239, 68, 68, 0.1) !important;
+    color: #ef4444 !important;
+    border-left-color: #ef4444 !important;
+}
+
+/* --- CONTEÚDO PRINCIPAL (DIREITA) --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra Superior (Topbar) */
+.topbar {
+    background-color: rgb(12, 24, 192); /* Azul Elétrico idêntico à faixa do seu modelo */
+    color: white;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.route-name {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    background-color: #1cb5e0; /* Círculo do avatar em ciano para contrastar */
+    color: #000851;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.username {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* --- CONTAINER DA TABELA --- */
+.table-container {
+    padding: 30px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.table-header h1 {
+    font-size: 24px;
+    color: #000851; /* Título em azul escuro */
+    font-weight: 700;
+}
+
+/* Botão Novo Usuário mapeado com o Azul Elétrico do "+ NOVO CHAMADO" */
+.btn-novo {
+    background-color: rgb(12, 24, 192);
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 13px;
+    box-shadow: 0 2px 5px rgba(12, 24, 192, 0.2);
+    transition: background 0.2s, transform 0.1s;
+    display: inline-block;
+}
+
+.btn-novo:hover {
+    background-color: #0a159e; /* Tom ligeiramente mais escuro para o efeito de hover */
+    transform: translateY(-1px);
+}
+
+/* Tabela Customizada */
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.custom-table th, .custom-table td {
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.custom-table th {
+    background-color: #f8fafc;
+    color: #64748b;
+    font-weight: 600;
+    border-bottom: 2px solid #edf2f7;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.custom-table td {
+    border-bottom: 1px solid #edf2f7;
+    color: #334155;
+}
+
+.custom-table tbody tr:hover {
+    background-color: rgba(28, 181, 224, 0.02); /* Linha acende de leve com ciano ao passar o mouse */
+}
+
+/* Ações da Tabela */
+.txt-center {
+    text-align: center !important;
+}
+
+.action-link {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.edit-link {
+    color: rgb(12, 24, 192); /* Links de edição herdam o azul elétrico */
+}
+
+.edit-link:hover {
+    text-decoration: underline;
+}
+
+.delete-link {
+    color: #ef4444; /* Vermelho padrão mantido para indicar exclusão */
+}
+
+.delete-link:hover {
+    text-decoration: underline;
+}
+
+.divider {
+    color: #cbd5e1;
+    margin: 0 6px;
+}
+
+/* --- ESTILIZAÇÃO DO FORMULÁRIO DE CADASTRO --- */
+.form-container {
+    padding: 40px 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.form-card {
+    background-color: white;
+    width: 100%;
+    max-width: 700px; /* Deixa o formulário centralizado e confortável de ler */
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.form-card-header {
+    border-bottom: 1px solid #edf2f7;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.form-card-header h1 {
+    font-size: 24px;
+    color: #000851; /* Azul Escuro */
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.form-card-header p {
+    font-size: 13px;
+    color: #64748b;
+}
+
+/* Coloca dois inputs lado a lado na mesma linha */
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .input-group {
+    flex: 1; /* Faz com que ambos ocupem o mesmo tamanho na linha */
+}
+
+/* Blocos de Input individuais */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+/* Estilização para Inputs, Selects e Textareas */
+.input-group input,
+.input-group select,
+.input-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #334155;
+    background-color: #fff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Efeito de foco (quando o usuário clica no campo) */
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+    border-color: rgb(12, 24, 192); /* Acende o campo com o azul elétrico */
+    box-shadow: 0 0 0 3px rgba(12, 24, 192, 0.1);
+}
+
+.input-group textarea {
+    resize: vertical; /* Permite esticar o campo apenas para baixo */
+}
+
+/* Alinhamento dos botões no final do formulário */
+.form-actions {
+    display: flex;
+    justify-content: flex-end; /* Alinha os botões na direita */
+    gap: 15px;
+    margin-top: 10px;
+    border-top: 1px solid #edf2f7;
+    padding-top: 20px;
+}
+
+/* Botão Salvar (Azul Elétrico) */
+.btn-salvar {
+    background-color: rgb(12, 24, 192);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(12, 24, 192, 0.2);
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn-salvar:hover {
+    background-color: #0a159e;
+    transform: translateY(-1px);
+}
+
+/* Botão Voltar/Cancelar (Cinza Discreto) */
+.btn-cancelar {
+    background-color: #fff;
+    color: #64748b;
+    text-decoration: none;
+    border: 1px solid #cbd5e1;
+    padding: 11px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.btn-cancelar:hover {
+    background-color: #f8fafc;
+    color: #334155;
+    border-color: #94a3b8;
+}
+
+/* Responsividade básica para telas pequenas de celular */
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* --- COMPLEMENTO DE FORMULÁRIOS (CHAMADOS E USUÁRIOS) --- */
+
+/* Força consistência visual para os selects na mesma altura dos inputs normais */
+.input-group select {
+    height: 42px;
+    cursor: pointer;
+}
+
+/* Garante comportamento limpo em telas menores para as duas colunas */
+@media (max-width: 768px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    .form-card {
+        padding: 20px;
+    }
+}
+
+/* =================================================== */
+/* ESTILIZAÇÃO E DESFOQUE DO MODAL DE EDIÇÃO          */
+/* =================================================== */
+
+/* Configuração da janela Dialog */
+dialog#modalEditar {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: zoomSuave 0.25s ease-out;
+}
+
+/* O Segredo do efeito: Desfoque do fundo da aplicação */
+dialog#modalEditar::backdrop {
+    background-color: rgba(15, 23, 42, 0.4); /* Escurecimento sutil */
+    backdrop-filter: blur(8px); /* Deixa todo o fundo borrado */
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Conteúdo interno da caixinha do formulário */
+.modal-box {
+    padding: 30px;
+}
+
+.modal-box h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 22px;
+    color: #1e293b;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.modal-box label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #475569;
+    font-size: 14px;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background-color: #f8fafc;
+    transition: border-color 0.2s;
+}
+
+.modal-box input:focus {
+    outline: none;
+    border-color: #007bff;
+    background-color: #fff;
+}
+
+/* Alinhamento dos botões inferiores */
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn-salvar-modal {
+    background-color: #22c55e;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-salvar-modal:hover {
+    background-color: #16a34a;
+}
+
+.btn-fechar-modal {
+    background-color: #64748b;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-fechar-modal:hover {
+    background-color: #475569;
+}
+
+/* Efeito de escala ao abrir */
+@keyframes zoomSuave {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================================== */
+/* ESTILIZAÇÃO E CENTRALIZAÇÃO PERFEITA DO MODAL      */
+/* =================================================== */
+
+dialog#modalEditar {
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    width: 90%; /* Ocupa 90% da tela em celulares */
+    max-width: 450px; /* Não passa de 450px em telas grandes */
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    
+    /* Força a centralização absoluta no meio da tela */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Move o próprio eixo para o centro */
+    margin: 0; /* Remove margens automáticas que o navegador possa colocar */
+    
+    animation: zoomSuave 0.25s ease-out;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Atender Chamado</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('chamados')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Atender Chamado')}"></header>
+
+        <section class="form-container">
+            <div class="form-card">
+
+                <div class="form-card-header">
+                    <h1>Atender Chamado</h1>
+                    <p>Altere o status do chamado e registre uma observação sobre o atendimento.</p>
+                </div>
+
+                <form th:action="@{/chamados/salvar-atendimento}"
+                      th:object="${chamado}"
+                      method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="input-group">
+                        <label>Título</label>
+                        <input type="text" th:value="*{titulo}" readonly>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Categoria</label>
+                        <textarea th:text="*{categoria}" readonly></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label>Status</label>
+                            <select th:field="*{status}" required>
+                                <option value="Aberto">Aberto</option>
+                                <option value="Em andamento">Em andamento</option>
+                                <option value="Concluído">Concluído</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Prioridade</label>
+                            <input type="text" th:value="*{prioridade}" readonly>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Observação do Atendimento</label>
+                        <textarea th:field="*{observacaoAtendimento}"
+                                  rows="4"
+                                  placeholder="Ex: Chamado encaminhado para manutenção. Problema resolvido no local."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/chamados}" class="btn-cancelar">Voltar</a>
+                        <button type="submit" class="btn-salvar">Salvar Atendimento</button>
+                    </div>
+
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

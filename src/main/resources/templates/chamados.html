@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GTRIX FLOW - Chamados</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+    <link rel="stylesheet" th:href="@{/css/chamstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('chamados')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Lista de Chamados')}"></header>
+
+        <section class="table-container">
+            <div class="table-header">
+                <h1>Lista de Chamados</h1>
+                <a th:href="@{/chamados/novo}" class="btn-novo">➕ Novo Chamado</a>
+            </div>
+
+            <div class="filter-container">
+                <span class="filter-label">Filtrar por Status:</span>
+                <div class="filter-buttons">
+                    <a th:href="@{/chamados}" class="btn-filter">Todos</a>
+                    <a th:href="@{/chamados(status='Aberto')}" class="btn-filter status-aberto-btn">Aberto</a>
+                    <a th:href="@{/chamados(status='Em andamento')}" class="btn-filter status-andamento-btn">Em andamento</a>
+                    <a th:href="@{/chamados(status='Concluído')}" class="btn-filter status-concluido-btn">Concluído</a>
+                </div>
+            </div>
+
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Categoria</th>
+                        <th>Status</th>
+                        <td>Setor Origem</td>
+                        <td>Setor Destino</td>                        
+                        <th>Usuário</th>
+                        <th class="txt-center">Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${chamados}">
+
+                        <td th:text="${c.id}"></td>
+                        <td th:text="${c.titulo}"></td>
+                        <td th:text="${c.categoria}"></td>
+                        <td th:text="${c.status}"></td>
+                        <td th:text="${c.setorOrigem}"></td>
+                        <td th:text="${c.setorDestino}"></td>
+                        <td th:text="${c.usuario != null ? c.usuario.nome : 'Sem usuário'}"></td>
+
+                        <td class="txt-center">
+
+                            <a th:href="@{/chamados/atender/{id}(id=${c.id})}"
+                               th:if="${c.status != 'Concluído'}">
+                                Atender
+                            </a>
+                          
+                            <a th:href="@{/chamados/editar/{id}(id=${c.id})}"
+                                th:if="${c.status != 'Concluído'}">
+                                 Editar
+                            </a>
+                          
+                            <a th:href="@{/chamados/excluir/{id}(id=${c.id})}"
+                               onclick="return confirm('ATENÇÃO! Deseja realmente excluir este chamado?')">
+                                Excluir
+                            </a>
+
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

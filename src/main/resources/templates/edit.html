@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GTRIX FLOW - Editar Usuário</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('usuarios')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Editar Usuário')}"></header>
+
+        <section class="form-container">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h1>Editar Usuário</h1>
+                    <p>Atualize os dados cadastrais do operador do sistema.</p>
+                </div>
+
+                <form th:action="@{/usuarios/salvar}" th:object="${usuario}" method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="nome">Nome Completo</label>
+                            <input type="text" id="nome" th:field="*{nome}" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="cpf">CPF</label>
+                            <input type="text" id="cpf" th:field="*{cpf}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="login">Login de Usuário</label>
+                            <input type="text" id="login" th:field="*{login}" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="senha">Senha de Acesso</label>
+                            <input type="password" id="senha" th:field="*{senha}"
+                                   placeholder="Digite a nova senha se desejar alterar">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tipoAcesso">Tipo de Acesso / Cargo</label>
+                        <select id="tipoAcesso" th:field="*{tipoAcesso}">
+                            <option value="ADMIN">Administrador</option>
+                            <option value="USUARIO">Usuário</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <a th:href="@{/usuarios}" class="btn-cancelar">Voltar</a>
+                        <button type="submit" class="btn-salvar">Salvar Alterações</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

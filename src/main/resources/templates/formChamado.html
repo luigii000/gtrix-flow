@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GTRIX FLOW - Cadastro de Chamado</title>
+    <link rel="stylesheet" th:href="@{/css/mainstyle.css}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside th:replace="~{fragments/padrao :: sidebar('chamados')}"></aside>
+
+    <main class="main-content">
+
+        <header th:replace="~{fragments/padrao :: topbar('GTRIX Flow / Abrir Chamado')}"></header>
+
+        <section class="form-container">
+            <div class="form-card">
+                <div class="form-card-header">
+                    <h1 th:text="${chamado.id != null} ? 'Editar Chamado' : 'Cadastro de Chamado'">Cadastro de Chamado</h1>
+                    <p>Preencha os dados abaixo para registrar a ocorrência no sistema.</p>
+                </div>
+
+                <form th:action="@{/chamados/salvar}" th:object="${chamado}" method="post">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="titulo">Título do Chamado</label>
+                            <input type="text" id="titulo" th:field="*{titulo}"
+                                   placeholder="Ex: Ar condicionado quebrado" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="categoria">Categoria</label>
+                            <input type="text" id="categoria" th:field="*{categoria}"
+                                   placeholder="Ex: Infraestrutura, TI, Elétrica" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+
+                        <div class="input-group">
+                            <label for="setorOrigem">Setor de Origem</label>
+                            <select id="setorOrigem" th:field="*{setorOrigem}" required>
+                                <option value="">Selecione o setor de origem</option>
+                                <option value="Enfermagem">Enfermagem</option>
+                                <option value="Farmácia">Farmácia</option>
+                                <option value="Compras">Compras</option>
+                                <option value="Manutenção">Manutenção</option>
+                                <option value="TI">TI</option>
+                                <option value="Recepção">Recepção</option>
+                                <option value="Administração">Administração</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="setorDestino">Setor de Destino</label>
+                            <select id="setorDestino" th:field="*{setorDestino}" required>
+                                <option value="">Selecione o setor de destino</option>
+                                <option value="Enfermagem">Enfermagem</option>
+                                <option value="Farmácia">Farmácia</option>
+                                <option value="Compras">Compras</option>
+                                <option value="Manutenção">Manutenção</option>
+                                <option value="TI">TI</option>
+                                <option value="Recepção">Recepção</option>
+                                <option value="Administração">Administração</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="form-row">
+                    <div class="input-group">
+                        <label for="prioridade">Prioridade</label>
+                        <select id="prioridade" th:field="*{prioridade}">
+                            <option value="Baixa">🟢 Baixa</option>
+                            <option value="Média">🟡 Média</option>
+                            <option value="Alta">🔴 Alta</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="status">Status</label>
+                        <select id="status" th:field="*{status}">
+                            <option value="Aberto">Aberto</option>
+                            <option value="Em andamento">Em andamento</option>
+                            <option value="Concluído">Concluído</option>
+                        </select>
+                    </div>
+                </div>                
+                    <div class="form-actions">
+                        <a th:href="@{/chamados}" class="btn-cancelar">Voltar</a>
+                        <button type="submit" class="btn-salvar">Salvar Chamado</button>
+                    </div>
+
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

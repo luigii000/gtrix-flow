@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <title>GTRIX FLOW - Login</title>
+</head>
+
+<body class="bodylogin">
+
+    <section class="sectionlogin">
+        <h1>GTRIX Flow</h1>
+        <h3>Otimizando o Fluxo Hospitalar</h3>
+        <br>
+
+        <form th:action="@{/login}" method="post">
+
+            <label for="login">Login</label><br>
+            <input type="text" id="login" name="login" class="campos"
+                   placeholder="Digite seu login" required>
+            <br><br>
+
+            <label for="senha">Senha</label><br>
+            <input type="password" id="senha" name="senha" class="campos"
+                   placeholder="Digite sua senha" required>
+            <br><br>
+
+            <button type="submit" class="botao">Entrar</button>
+
+        </form>
+
+        <p class="error-message" th:text="${erro}" th:if="${erro != null}"></p>
+
+    </section>
+
+</body>
+</html>
